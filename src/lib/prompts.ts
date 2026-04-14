@@ -24,7 +24,7 @@ export function buildRecipeUserPrompt(
 ${pantryItems.length > 0 ? `My pantry staples: ${pantryItems.join(', ')}` : ''}
 ${preferences ? `My preferences: ${preferences}` : ''}
 
-Generate 4 creative vegetarian recipes I can make with these ingredients. Prioritize using the fridge ingredients. You may suggest 1-2 common items I might need to buy if it significantly improves a recipe, but mark them with "(buy)" in the ingredients list.`;
+Generate 4 creative vegetarian recipes I can make with these ingredients. Prioritize using the fridge ingredients. You do NOT need to use all pantry staples — just use whichever ones fit naturally in each recipe. You may suggest 1-2 common items I might need to buy if it significantly improves a recipe, but mark them with "(buy)" in the ingredients list.`;
 }
 
 export function buildChatSystemPrompt(recipesSummary: string): string {

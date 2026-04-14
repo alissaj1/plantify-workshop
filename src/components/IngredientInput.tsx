@@ -13,9 +13,12 @@ export default function IngredientInput({ ingredients, onChange, label, placehol
   const [input, setInput] = useState('');
 
   const add = () => {
-    const trimmed = input.trim().toLowerCase();
-    if (trimmed && !ingredients.some(i => i.toLowerCase() === trimmed)) {
-      onChange([...ingredients, trimmed]);
+    const items = input
+      .split(',')
+      .map(s => s.trim().toLowerCase())
+      .filter(s => s && !ingredients.some(i => i.toLowerCase() === s));
+    if (items.length > 0) {
+      onChange([...ingredients, ...items]);
       setInput('');
     }
   };
